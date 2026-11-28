@@ -44,7 +44,7 @@ describe('enrolment and login', () => {
     const admin = findAdminByUsername(app.ctx.db, username)!;
     const { secret } = beginTotpEnrolment(app.ctx.db, admin.id);
     clearReplayGuard(app.ctx.db, admin.id);
-    const codes = confirmTotpEnrolment(app.ctx.db, admin.id, totp(secret));
+    const codes = confirmTotpEnrolment(app.ctx.db, admin.id, 'no-session', totp(secret));
     expect(codes).not.toBeNull();
     clearReplayGuard(app.ctx.db, admin.id);
     return { admin, secret, codes: codes! };
@@ -53,9 +53,9 @@ describe('enrolment and login', () => {
   it('requires a matching code to enable, and issues recovery codes', () => {
     const admin = findAdminByUsername(app.ctx.db, ADMIN_USER)!;
     const { secret } = beginTotpEnrolment(app.ctx.db, admin.id);
-    expect(confirmTotpEnrolment(app.ctx.db, admin.id, '000000')).toBeNull();
+    expect(confirmTotpEnrolment(app.ctx.db, admin.id, 'no-session', '000000')).toBeNull();
     clearReplayGuard(app.ctx.db, admin.id);
-    const codes = confirmTotpEnrolment(app.ctx.db, admin.id, totp(secret));
+    const codes = confirmTotpEnrolment(app.ctx.db, admin.id, 'no-session', totp(secret));
     expect(codes).toHaveLength(8);
     expect(remainingRecoveryCodes(app.ctx.db, admin.id)).toBe(8);
     clearReplayGuard(app.ctx.db, admin.id);
@@ -116,7 +116,7 @@ describe('the panel behind a second factor', () => {
     try {
       const admin = findAdminByUsername(withTotp.ctx.db, ADMIN_USER)!;
       const { secret } = beginTotpEnrolment(withTotp.ctx.db, admin.id);
-      expect(confirmTotpEnrolment(withTotp.ctx.db, admin.id, totp(secret))).not.toBeNull();
+      expect(confirmTotpEnrolment(withTotp.ctx.db, admin.id, 'no-session', totp(secret))).not.toBeNull();
       clearReplayGuard(withTotp.ctx.db, admin.id);
 
       const login = await fetch(`${withTotp.base}/admin/login`, {
