@@ -11,6 +11,15 @@ The section for a version is what ends up in its
 has no section here, and rewrites a published release's notes whenever its section
 changes on `main`.
 
+## [0.8.0] - 2026-12-18
+
+### Changed
+
+- Dependency updates: `helmet` 9.0.0, which sets the security headers, `nodemailer` (SMTP) 10.6.7
+  and the AWS SDK used for S3 storage and Amazon SES to 3.1193. The headers the application sends
+  were compared before and after and are the same. Nothing changes for operators or recipients,
+  and there is no migration.
+
 ## [0.7.8] - 2026-12-11
 
 ### Security
