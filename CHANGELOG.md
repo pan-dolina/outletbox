@@ -13,6 +13,13 @@ changes on `main`.
 
 ## [0.8.0] - 2026-12-18
 
+### Security
+
+- The container image now takes Alpine's current security fixes when it is built instead of waiting
+  for a new base image. On amd64 this release brings busybox 1.38.0-r13, which
+  closes CVE-2026-38753, CVE-2026-38755 and CVE-2026-124747 (rated high) present in the 0.7.8
+  image. Alpine had not published that package for arm64 when this was released.
+
 ### Changed
 
 - Dependency updates: `helmet` 9.0.0, which sets the security headers, `nodemailer` (SMTP) 10.6.7
